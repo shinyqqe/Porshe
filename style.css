@@ -1,0 +1,535 @@
+@font-face {
+    font-family: CormorantInfant;
+    src: url("fonts/CormorantInfant-Light.ttf");
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: CormorantInfant;
+    src: url("fonts/CormorantInfant-Medium.ttf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: CormorantInfant;
+    src: url("fonts/CormorantInfant-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: CormorantInfant;
+    src: url("fonts/CormorantInfant-SemiBold.ttf");
+    font-weight: 700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: CormorantInfant;
+}
+
+html {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 8rem;
+    font-weight: 300;
+}
+
+h2,
+h3 {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+h2::first-letter {
+    font-size: 4rem;
+}
+
+p {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+
+.main-menu {
+    width: 130px;
+    height: 100vh;
+    box-shadow: -5px 0px 20px 0px rgba(0, 0, 0, 0.25);
+    background: rgb(255, 255, 255);
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.nav-item {
+    margin-bottom: 10px;
+    text-decoration: none;
+    position: relative;
+    display: block;
+}
+
+.nav-item::before {
+    transition: .5s;
+    border: 1px solid rgb(0, 0, 0);
+    background: #8d4545;
+    width: 187px;
+    padding: 15px;
+    font-size: 1rem;
+    color: #fff;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(-100%, -50%) scaleX(0);
+    text-align: center;
+    transform-origin: right;
+}
+
+.nav-item:hover::before {
+    transform: translate(-100%, -50%) scaleX(1);
+}
+
+.nav-item:first-of-type::before {
+    content: "Главная";
+}
+
+.nav-item:nth-of-type(2)::before {
+    content: "История";
+}
+
+.nav-item:nth-of-type(3)::before {
+    content: "Этапы";
+}
+
+.nav-item:nth-of-type(4)::before {
+    content: "Модели";
+}
+
+.nav-item img {
+    transition: .5s;
+}
+
+.nav-item:hover img {
+    transform: scale(.86);
+    background: #8d4545;
+}
+
+.header-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-container video {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100vh;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.header-content {
+    width: 100%;
+    height: 100%;
+    cursor: default;
+}
+
+.header-top-half,
+.header-bottom-half {
+    width: 100%;
+    height: 50%;
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    background-color: #fff;
+    transition: 0.3s;
+}
+
+.header-top-half {
+    top: 0;
+}
+
+.header-bottom-half {
+    bottom: 0;
+}
+
+.header-content:hover .header-top-half {
+    transform: translateY(-90%);
+}
+
+.header-content:hover .header-bottom-half {
+    transform: translateY(90%);
+}
+
+.header-title {
+    letter-spacing: .665em;
+    color: #787878;
+    position: absolute;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+    top: 30%;
+}
+
+.header-btn {
+    border-radius: 20px;
+    background: #8d4545;
+    width: 495px;
+    height: 115px;
+    position: absolute;
+    z-index: 3;
+    border: none;
+    outline: none;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    font-weight: 300;
+    color: #fff;
+}
+.header-img-mobile{
+    display: none;
+}
+.header-btn::before {
+    content: url("img/icons/left-tape.svg");
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-80%);
+}
+
+.header-btn::after {
+    content: url("img/icons/right-tape.svg");
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateX(80%);
+}
+
+.container {
+    border: 1px solid #000000;
+    margin: 100px auto;
+    width: 100%;
+    max-width: 1400px;
+}
+.history{
+    padding: 0 25px;
+}
+.history-content {
+    padding: 50px 20px;
+    display: flex;
+}
+
+.history-left {
+    width: 50%;
+}
+
+.history-left p {
+    padding-right: 150px;
+    color: #848484;
+
+}
+
+.history-left p::first-line {
+    font-weight: 700;
+    color: #000000;
+}
+
+.history-right {
+    width: 50%;
+    overflow: hidden;
+}
+
+.history-images {
+    list-style: none;
+    display: flex;
+    position: relative;
+    left: 0;
+    animation: history-slideshow 10s linear 0s infinite;
+}
+
+@keyframes history-slideshow {
+    100% {
+        /* transform: translateX(-300%); */
+        left: -300%;
+    }
+}
+
+.history-images li {
+    width: 100%;
+}
+
+.history-title {
+    margin-bottom: 50px;
+}
+.stages{
+    padding: 0 25px;
+}
+.stages-container {
+    width: 100%;
+}
+.stages-title {
+    margin-bottom: 67px;
+    text-align: center;
+}
+.stages-frame {
+    margin: 0 auto 97px;
+    width: fit-content;
+    height: 2.4rem;
+    overflow: hidden;
+}
+.stages-frame ul{
+    font-size: 2rem;
+    list-style: none;
+    animation: stages-move 5s linear 0s infinite;
+    top: 0;
+    position: relative;
+}
+@keyframes stages-move{
+    100%{
+        /* transform: translateY(-16.8rem) */
+        top: -700%;
+    }
+}
+.stages-frame li::before{
+    content: url("img/icons/porsche-logo.png");
+    height: 2rem;
+    margin-right: 10px;
+}
+.stages-frame span{
+    color: #848484;
+}
+.models{
+    padding: 0 25px;
+}
+.models-title {
+    text-align: center;
+}
+
+.models-list {
+    padding: 92px 20px;
+    list-style: none;
+
+}
+
+.models-item {
+    width: fit-content;
+    position: relative;
+
+}
+
+.models-item:nth-of-type(2n+1) {
+    margin-left: auto;
+}
+
+.models-desc {
+    width: 100%;
+    max-width: 543px;
+    background: #fff;
+    box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+    padding: 45px 58px;
+    position: absolute;
+    top: 50%;
+
+}
+
+.models-item:nth-of-type(2n+1) .models-desc {
+    left: 0;
+    transform: translate(-90%, -50%);
+}
+
+.models-item:nth-of-type(2n) .models-desc {
+    right: 0;
+    transform: translate(90%, -50%);
+}
+
+.models-desc::before,
+.models-desc::after {
+    content: "";
+    width: 50%;
+    height: 3px;
+    background: #000;
+    position: absolute;
+    transition: 0.5s;
+}
+
+.models-desc::before {
+    left: 0;
+    top: 0;
+}
+
+.models-desc::after {
+    right: 0;
+    bottom: 0;
+}
+
+.models-desc:hover::before,
+.models-desc:hover::after {
+    width: 100%;
+}
+
+.models-desc h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.models-desc p {
+    color: #848484;
+}
+
+.models-desc p::first-letter {
+    font-weight: 600;
+    color: #000;
+}
+.footer{
+    padding: 0 25px;
+}
+.footer-container {
+    height: 540px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@media (max-width:500px){
+    html{
+        font-size: 15px;
+    }
+    h1{
+        font-size: 2rem;
+    }
+    h2{
+        font-size: 1rem;
+    }
+    h2::first-letter{
+        font-size: 2rem;
+    }
+    h3{
+        font-size: 2rem;
+    }
+    .main-menu{
+        width: 100%;
+        height: 66px;
+        box-shadow: 0px 5px 10px 0px #00000040;;
+        padding: 13px 20px;
+    }
+    .nav-items{
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .nav-item{
+        height: 100%;
+        margin:unset;
+    }
+    .nav-item:not(:first-of-type){
+        margin-left: 10px;
+    }
+    .nav-item img{
+        height: 100%;
+    }
+    .nav-item:first-of-type{
+        margin-right: auto;
+    }
+    .nav-item::before{
+        display: none;
+    }
+    .header-title{
+        top: 20%;
+    }
+    .header-img-mobile{
+        display: block;
+        width: 100%;
+        position: relative;
+        z-index: 3;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .header-btn{
+        width: 270px;
+        height: 65px;
+        border-radius: 12px;
+        bottom:20%;
+    }
+    .header-btn::before{
+        content: "";
+        height: 79px;
+        width: 62px;
+        background: url("img/icons/left-tape.svg") center/cover no-repeat;
+    }
+    .header-btn::after{
+        content: "";
+        height: 79px;
+        width: 62px;
+        background: url("img/icons/right-tape.svg") center/cover no-repeat;
+    }
+    .container{
+        margin: 30px auto;
+    }
+    .history-content{
+        flex-direction: column;
+    }
+    .history-left{
+        width: 100%;
+    }
+    .history-left p{
+        padding-right: unset;
+    }
+    .history-right{
+        width: 100%;
+        order: -1;
+    }
+    .history-images{
+        width: 400%;
+    }
+    .history-images img{
+        width: 100%;
+       
+    }
+    .stages-frame{
+        /* height: 1rem; */
+    }
+    .stages-frame ul{
+        font-size: 1rem;
+    }
+    .stages-container{
+        padding: 0 25px;
+    }
+    .stages-frame li{
+        overflow:hidden ;
+    }
+    .stages-frame li::before{
+        /* content: "";
+        display: inline-block;
+        background: url("img/icons/porsche-logo.png") center/contain no-repeat; */
+        float:left ;
+    }
+    .models-desc{
+        position: static;
+        box-shadow: none;
+        border: 1px solid rgba(0, 0, 0, 1);
+        margin: 10px 0;
+    }
+    .models-item:nth-of-type(2n+1) .models-desc {
+        transform: translate(0,0);
+    }
+    .models-item:nth-of-type(2n) .models-desc{
+        transform: translate(0,0);
+    }
+    .models-desc::before,
+    .models-desc::after{
+        display: none;
+    }
+    .models-item img{
+        width: 100%;
+        line-height: 100%;
+    }
+    
+}
